@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoonPhaseVault Store — Luxury 2027 Lunar, Zodiac &amp; Protection Collector's Kits</title>
+  <meta name="description" content="Official MoonPhaseVault digital boutique. Illustrated baroque 2027 Lunar Abundance Kits, Home Energy Protection Protocols, and HD Celestial Zodiac Wallpapers — instant download." />
+  <meta property="og:title" content="MoonPhaseVault Store — Luxury 2027 Celestial Collector's Editions" />
+  <meta property="og:image" content="assets/kitA_cover_web.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070610; --surface: #110f21; --gold: #e8c26a; --gold-bright: #ffe49c;
+      --gold-dim: rgba(232,194,106,0.3); --ivory: #f8f2e4; --muted: #b8b1c8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ivory); line-height: 1.65; }
+    h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; }
+    a { color: var(--gold); text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(7,6,16,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gold-dim); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 14px; }
+    .brand { font-family: 'Cinzel', serif; font-weight: 800; color: var(--gold-bright); font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+    .mark { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; font-size: 0.82rem; background: radial-gradient(circle, #2a2144, #090814); }
+    .lang-toggle { display: flex; gap: 6px; background: #141226; padding: 4px; border-radius: 999px; border: 1px solid var(--gold-dim); }
+    .lang-btn { border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 0.8rem; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+    .lang-btn.active { background: linear-gradient(135deg, #d8a740, #f4d27d); color: #140f08; }
+
+    .hero {
+      text-align: center; padding: 68px 0 54px;
+      background: linear-gradient(180deg, rgba(7,6,16,0.7), rgba(7,6,16,0.98)), url('assets/hero_moon.jpg') center/cover no-repeat;
+      border-bottom: 1px solid var(--gold-dim);
+    }
+    .kicker { display: inline-block; padding: 5px 15px; border-radius: 999px; border: 1px solid var(--gold-dim); background: rgba(17,15,33,0.85); color: var(--gold-bright); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(1.9rem, 4.2vw, 3.2rem); color: var(--gold-bright); margin-bottom: 14px; line-height: 1.15; }
+    .hero p { max-width: 650px; margin: 0 auto 24px; color: #ddd6e8; font-size: 1.04rem; }
+    .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: 0.86rem; color: var(--gold); font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 28px; padding: 48px 0; }
+    .card {
+      background: linear-gradient(165deg, #17142b, #0e0c1b);
+      border: 1.5px solid var(--gold); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+    .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid var(--gold-dim); }
+    .card-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+    .badge-ed { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+    .card-body h2 { font-size: 1.35rem; color: var(--gold-bright); margin-bottom: 12px; line-height: 1.28; }
+    .card-body ul { list-style: none; margin: 0 0 22px; color: #e2dced; font-size: 0.92rem; }
+    .card-body li { margin-bottom: 7px; }
+    .buy-row { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 16px; border-top: 1px solid var(--gold-dim); }
+    .price { font-family: 'Cinzel', serif; font-size: 1.75rem; font-weight: 800; color: var(--gold-bright); }
+    .btn-buy {
+      background: linear-gradient(135deg, #d8a740, #f6d784); color: #140f08;
+      padding: 12px 22px; border-radius: 999px; font-weight: 800; font-size: 0.92rem;
+      white-space: nowrap; transition: transform .15s;
+    }
+    .btn-buy:hover { transform: translateY(-2px); }
+
+    .gallery-sec { padding: 20px 0 56px; text-align: center; }
+    .gallery-sec h2 { color: var(--gold-bright); font-size: 1.7rem; margin-bottom: 8px; }
+    .gallery-sec p { color: var(--muted); margin-bottom: 24px; }
+    .art-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .art-grid img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 12px; border: 1px solid var(--gold-dim); }
+
+    .banner-tools {
+      margin: 10px 0 46px; padding: 28px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(216,167,64,0.14), rgba(17,15,33,0.95));
+      border: 1px solid var(--gold-dim); display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 18px;
+    }
+    footer { border-top: 1px solid var(--gold-dim); padding: 30px 0; text-align: center; color: var(--muted); font-size: 0.84rem; }
+    [data-lang="es"] { display: none; }
+    body.es [data-lang="en"] { display: none; }
+    body.es [data-lang="es"] { display: block; }
+    body.es .flex-es { display: flex; }
+    @media (max-width: 720px) { .art-grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand"><span class="mark">MV</span> MOONPHASEVAULT STORE</a>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')">English ($8)</button>
+        <button class="lang-btn" id="btn-es" onclick="setLang('es')">Español ($5)</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <div data-lang="en">
+        <span class="kicker">Official Collector's Boutique · Instant Digital Download</span>
+        <h1>Museum-Grade 2027 Celestial &amp; Protection Kits</h1>
+        <p>Printable high-resolution baroque illustrated guides + exclusive 9:16 HD zodiac &amp; shield wallpapers. Secure checkout via Gumroad with immediate ZIP delivery.</p>
+        <div class="trust-row"><span>✦ Instant Download</span><span>✦ Printable High-Res PDFs</span><span>✦ Exclusive Baroque Art</span><span>✦ Secure Gumroad Checkout</span></div>
+      </div>
+      <div data-lang="es">
+        <span class="kicker">Tienda Oficial Coleccionista · Descarga Inmediata</span>
+        <h1>Kits Ilustrados de Lujo 2027 y Protección del Hogar</h1>
+        <p>Guías maestras imprimibles en alta definición con arte barroco celestial + fondos de pantalla HD 9:16. Pago seguro en Gumroad con descarga inmediata.</p>
+        <div class="trust-row"><span>✦ Descarga Inmediata</span><span>✦ PDFs de Lujo Imprimibles</span><span>✦ Arte Barroco Exclusivo</span><span>✦ Pago Seguro Gumroad</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- ENGLISH EDITIONS ($8 USD) -->
+    <div data-lang="en">
+      <div class="grid">
+        <article class="card">
+          <img src="assets/kitA_cover_web.jpg" alt="2027 Lunar Abundance Master Kit English" />
+          <div class="card-body">
+            <div class="badge-ed">Bestseller · 2027 Edition (English)</div>
+            <h2>2027 Lunar Abundance &amp; Sacred Ritual Master Kit</h2>
+            <ul>
+              <li>✦ 16-Page Luxury Illustrated PDF (Print &amp; Mobile Ready)</li>
+              <li>✦ Complete 2027 Calendar: All 12 New Moons &amp; 12 Full Moons</li>
+              <li>✦ 12 Express Monthly Ritual Cards (Household Ingredients)</li>
+              <li>✦ 2027 Power Blueprint for All 12 Zodiac Signs</li>
+              <li>✦ Printable Official 2027 Abundance Check &amp; Dream Map</li>
+              <li>✦ <strong>BONUS:</strong> 12 HD Celestial Zodiac Phone Wallpapers</li>
+            </ul>
+            <div class="buy-row">
+              <span class="price">$8 USD</span>
+              <a class="btn-buy" href="https://malowdigitaltools.gumroad.com/l/2027-lunar-abundance-kit-en" target="_blank" rel="noopener">Buy Instant Download →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/kitB_cover_web.jpg" alt="Sacred Home Cleansing Protection Kit English" />
+          <div class="card-body">
+            <div class="badge-ed">Timeless Sanctuary Edition (English)</div>
+            <h2>Sacred Home Cleansing, Energy Protection &amp; 21 Decrees</h2>
+            <ul>
+              <li>✦ 12-Page Luxury Illustrated Protection Guide (PDF)</li>
+              <li>✦ 8 Clear Signs of Stagnant Home Energy Checklist</li>
+              <li>✦ 7-Step Master Home Clearing Protocol (Sage, Salt &amp; Herbs)</li>
+              <li>✦ Crystal &amp; Herb Sanctuary Placement Map by Room</li>
+              <li>✦ 21 Daily Power Decrees (Morning, Wealth &amp; Deep Rest)</li>
+              <li>✦ <strong>BONUS:</strong> 4 Printable Sacred Art Plates + 4 HD Wallpapers</li>
+            </ul>
+            <div class="buy-row">
+              <span class="price">$8 USD</span>
+              <a class="btn-buy" href="https://malowdigitaltools.gumroad.com/l/energy-protection-kit-en" target="_blank" rel="noopener">Buy Instant Download →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- SPANISH EDITIONS ($5 USD) -->
+    <div data-lang="es">
+      <div class="grid">
+        <article class="card">
+          <img src="assets/kitA_cover_es.jpg" alt="Kit Maestro de Abundancia 2027 Español" />
+          <div class="card-body">
+            <div class="badge-ed">Más Vendido · Edición 2027 (Español)</div>
+            <h2>Kit Maestro de Abundancia, Rituales y Calendario Lunar 2027</h2>
+            <ul>
+              <li>✦ Guía Maestra Ilustrada de 16 páginas (PDF Alta Definición)</li>
+              <li>✦ Calendario Lunar 2027 Completo (12 Lunas Nuevas y 12 Llenas)</li>
+              <li>✦ 12 Tarjetas de Rituales Exprés mes a mes (ingredientes de casa)</li>
+              <li>✦ Guía de Poder 2027 para los 12 Signos Zodiacales</li>
+              <li>✦ Cheque de la Abundancia y Mapa de Sueños 2027 imprimibles</li>
+              <li>✦ <strong>REGALO:</strong> 12 Fondos de Pantalla HD de los signos</li>
+            </ul>
+            <div class="buy-row">
+              <span class="price">$5 USD</span>
+              <a class="btn-buy" href="https://malowdigitaltools.gumroad.com/l/kit-abundancia-2027" target="_blank" rel="noopener">Descargar Ahora →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/kitB_cover_es.jpg" alt="Kit de Protección Energética Español" />
+          <div class="card-body">
+            <div class="badge-ed">Edición Permanente · Hogar y Paz (Español)</div>
+            <h2>Kit de Protección Energética, Limpieza del Hogar y 21 Decretos</h2>
+            <ul>
+              <li>✦ Guía Ilustrada de Lujo de 12 páginas (PDF Alta Definición)</li>
+              <li>✦ Checklist de las 8 señales claras de energía estancada</li>
+              <li>✦ Protocolo Maestro de Limpieza del Hogar en 7 Pasos</li>
+              <li>✦ Mapa Visual de Cristales y Hierbas de Escudo por habitación</li>
+              <li>✦ Los 21 Decretos Diarios (Mañana, Hogar/Dinero y Descanso)</li>
+              <li>✦ <strong>REGALO:</strong> 4 Láminas Imprimibles + 4 Fondos HD de Escudo</li>
+            </ul>
+            <div class="buy-row">
+              <span class="price">$5 USD</span>
+              <a class="btn-buy" href="https://malowdigitaltools.gumroad.com/l/kit-proteccion-hogar" target="_blank" rel="noopener">Descargar Ahora →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <section class="gallery-sec">
+      <h2 data-lang="en">Inside the Bonus HD Wallpaper Vault</h2>
+      <h2 data-lang="es">Un vistazo a los Fondos de Pantalla HD incluidos</h2>
+      <p data-lang="en">Every piece is original baroque celestial artwork — zero generic vectors.</p>
+      <p data-lang="es">Cada ilustración es arte barroco celestial en alta definición — cero figuras genéricas.</p>
+      <div class="art-grid">
+        <img src="assets/zodiac_aries.jpg" alt="Aries Celestial Wallpaper" loading="lazy" />
+        <img src="assets/zodiac_leo.jpg" alt="Leo Celestial Wallpaper" loading="lazy" />
+        <img src="assets/zodiac_scorpio.jpg" alt="Scorpio Celestial Wallpaper" loading="lazy" />
+        <img src="assets/zodiac_pisces.jpg" alt="Pisces Celestial Wallpaper" loading="lazy" />
+      </div>
+    </section>
+
+    <div class="banner-tools">
+      <div>
+        <h3 style="color:var(--gold-bright); margin-bottom:4px;">Try Our Free 2027 Calculators / Prueba Nuestras Calculadoras Gratis</h3>
+        <p style="color:var(--muted); font-size:0.92rem;">Life Path 2027 · Birth Moon Phase · Zodiac Compatibility · 2027 Full Moon Calendar</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn-buy" href="https://moonphasevault.com">English Calculators →</a>
+        <a class="btn-buy" style="background:#1c1836; color:#ffe49c; border:1px solid var(--gold);" href="https://moonphasevault.online">Calculadoras en Español →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2027 MoonPhaseVault Store · Malow Digital Tools · Digital downloads processed securely via Gumroad.</p>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(l) {
+      document.body.classList.toggle('es', l === 'es');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('btn-es').classList.toggle('active', l === 'es');
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('es')) setLang('es');
+  </script>
+</body>
+</html>
